@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sql } from "@/lib/db";
 
 interface ContactPayload {
   name: string;
@@ -36,13 +37,18 @@ export async function POST(request: Request) {
     );
   }
 
-  console.log("[contato] Novo lead recebido:", {
-    name: data.name,
-    email: data.email,
-    phone: data.phone,
-    company: data.company,
-    subject: data.subject,
-  });
+  try {
+    await sql`
+      INSERT INTO leads (name, email, phone, company, subject, message)
+      VALUES (${data.name}, ${data.email}, ${data.phone}, ${data.company ?? null}, ${data.subject}, ${data.message})
+    `;
+  } catch (error) {
+    console.error("[contato] Falha ao salvar lead no banco:", error);
+    return NextResponse.json(
+      { ok: false, error: "Não foi possível salvar seu contato agora. Tente novamente em instantes." },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
