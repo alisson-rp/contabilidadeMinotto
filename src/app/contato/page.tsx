@@ -16,7 +16,7 @@ const mapQuery = encodeURIComponent(
 
 export default function ContatoPage() {
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-white py-12 sm:py-24">
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -39,14 +39,14 @@ export default function ContatoPage() {
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-2">
-            <div className="flex h-full flex-col gap-6">
+            <div className="flex h-full flex-col gap-3 sm:gap-4">
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-5 transition-colors duration-200 hover:border-[#25D366]/40 hover:bg-[#25D366]/5"
+                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-4 transition-colors duration-200 hover:border-[#25D366]/40 hover:bg-[#25D366]/5 sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white sm:h-11 sm:w-11">
                   <MessageCircle size={20} />
                 </span>
                 <div>
@@ -57,9 +57,9 @@ export default function ContatoPage() {
 
               <a
                 href={siteConfig.phoneHref}
-                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-5 transition-colors duration-200 hover:border-primary/30 hover:bg-muted"
+                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-4 transition-colors duration-200 hover:border-primary/30 hover:bg-muted sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent sm:h-11 sm:w-11">
                   <Phone size={20} />
                 </span>
                 <div>
@@ -70,9 +70,9 @@ export default function ContatoPage() {
 
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-5 transition-colors duration-200 hover:border-primary/30 hover:bg-muted"
+                className="flex cursor-pointer items-center gap-4 rounded-xl border border-border p-4 transition-colors duration-200 hover:border-primary/30 hover:bg-muted sm:p-5"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent sm:h-11 sm:w-11">
                   <Mail size={20} />
                 </span>
                 <div>
@@ -81,8 +81,8 @@ export default function ContatoPage() {
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-xl border border-border p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <div className="flex items-start gap-4 rounded-xl border border-border p-4 sm:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent sm:h-11 sm:w-11">
                   <MapPin size={20} />
                 </span>
                 <div>
@@ -95,8 +95,8 @@ export default function ContatoPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-xl border border-border p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+              <div className="flex items-start gap-4 rounded-xl border border-border p-4 sm:p-5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent sm:h-11 sm:w-11">
                   <Clock size={20} />
                 </span>
                 <div>
@@ -105,11 +105,11 @@ export default function ContatoPage() {
                 </div>
               </div>
 
-              <div className="min-h-[220px] flex-1 overflow-hidden rounded-xl border border-border">
+              <div className="min-h-[160px] flex-1 overflow-hidden rounded-xl border border-border sm:min-h-[220px]">
                 <iframe
                   title="Mapa de localização"
                   src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
-                  className="h-full w-full min-h-[220px]"
+                  className="h-full min-h-[160px] w-full sm:min-h-[220px]"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
@@ -118,7 +118,7 @@ export default function ContatoPage() {
           </Reveal>
         </div>
 
-        <Reveal delay={160} className="mx-auto mt-16 max-w-4xl">
+        <Reveal delay={160} className="mx-auto mt-12 max-w-4xl sm:mt-16">
           <h2 className="text-center font-heading text-lg font-semibold text-primary">
             Prefere falar direto com um dos nossos contadores?
           </h2>

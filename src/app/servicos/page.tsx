@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, Mail, Users2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
@@ -14,20 +15,35 @@ export const metadata: Metadata = {
 export default function ServicosPage() {
   return (
     <>
-      <section className="bg-white pb-16 pt-16 sm:pb-20 sm:pt-24">
-        <div className="container-page">
+      <section className="bg-white pb-12 pt-10 sm:pb-20 sm:pt-24">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <SectionHeading
+              align="left"
               eyebrow="Serviços"
               title="4 núcleos especializados, uma só contabilidade"
               description="Organizamos nosso atendimento em quatro núcleos, cada um com equipe e e-mail dedicados, para dar clareza e agilidade ao seu negócio."
+              className="mx-0"
             />
+          </Reveal>
+          <Reveal delay={100} variant="scale">
+            <div className="group overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/images/organizacao-financeira.png"
+                alt="Organização financeira e relatórios contábeis"
+                width={1536}
+                height={1024}
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
 
       <section className="bg-background py-4 sm:py-8">
-        <div className="container-page space-y-16 pb-20 sm:space-y-24 sm:pb-28">
+        <div className="container-page space-y-12 pb-14 sm:space-y-24 sm:pb-28">
           {services.map((service, index) => (
             <div
               key={service.slug}
@@ -91,10 +107,10 @@ export default function ServicosPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-14 sm:py-20 lg:py-24">
         <div className="container-page">
           <Reveal>
-            <div className="rounded-2xl bg-primary px-8 py-14 text-center sm:px-16">
+            <div className="rounded-2xl bg-primary px-6 py-10 text-center sm:px-16 sm:py-14">
               <h2 className="font-heading text-2xl font-semibold text-white text-balance sm:text-3xl">
                 Não sabe qual serviço sua empresa precisa?
               </h2>

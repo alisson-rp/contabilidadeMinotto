@@ -73,7 +73,7 @@ export function FiscalCalendar() {
         {items.map(({ obligation, date, days }) => (
           <li
             key={obligation.id}
-            className="flex flex-col gap-4 rounded-xl border border-border bg-white p-6 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-4 rounded-xl border border-border bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
           >
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
@@ -91,7 +91,7 @@ export function FiscalCalendar() {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-4 pl-15 sm:pl-0 sm:text-right">
+            <div className="flex shrink-0 items-center gap-4 pl-[60px] sm:pl-0 sm:text-right">
               <div>
                 <p className="flex items-center gap-1.5 text-sm font-semibold text-primary sm:justify-end">
                   <CalendarClock size={15} className="text-accent" />

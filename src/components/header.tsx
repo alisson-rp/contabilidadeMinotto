@@ -41,9 +41,9 @@ export function Header() {
           : "bg-white",
       )}
     >
-      <div className="container-page flex h-20 items-center justify-between">
+      <div className="container-page flex h-16 items-center justify-between sm:h-20">
         <Link href="/" aria-label={`${siteConfig.name} — página inicial`} className="cursor-pointer">
-          <Logo />
+          <Logo className="h-8 sm:h-10" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">

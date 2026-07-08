@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, HeartHandshake, Scale, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { CountUp } from "@/components/count-up";
+import { InfoCard } from "@/components/info-card";
 import { siteConfig, yearsInBusiness } from "@/lib/site-config";
 
 const years = yearsInBusiness();
@@ -69,7 +71,7 @@ const milestones = [
 export default function SobrePage() {
   return (
     <>
-      <section className="bg-white pb-16 pt-16 sm:pb-20 sm:pt-24">
+      <section className="bg-white pb-12 pt-10 sm:pb-20 sm:pt-24">
         <div className="container-page grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -125,11 +127,46 @@ export default function SobrePage() {
         </div>
       </section>
 
+      {/* Legacy */}
+      <section className="bg-white py-12 sm:py-20">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal variant="scale">
+            <div className="group overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/images/troca-documentos.png"
+                alt="Passagem de conhecimento entre gerações na Contabilidade Minotto"
+                width={1535}
+                height={1024}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              Legado
+            </span>
+            <p className="mt-4 font-heading text-2xl font-semibold text-primary text-balance sm:text-3xl">
+              Conhecimento e confiança passados de geração em geração
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Do fundador Valter José Minotto aos seus filhos Lucas e Luine Scaini Minotto, cada
+              etapa da nossa história foi conduzida com o mesmo cuidado: entender o negócio do
+              cliente antes de qualquer número.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Mission & Vision */}
-      <section className="bg-background py-20 sm:py-28">
+      <section className="bg-background py-14 sm:py-20 lg:py-28">
         <div className="container-page grid gap-8 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border border-border bg-white p-8 sm:p-10">
+            <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-white p-8 transition-shadow duration-300 ease-out-soft hover:shadow-lg sm:p-10">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-0 bg-accent transition-all duration-500 ease-out-soft group-hover:w-1"
+              />
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 Missão
               </span>
@@ -140,7 +177,11 @@ export default function SobrePage() {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <div className="h-full rounded-2xl border border-border bg-white p-8 sm:p-10">
+            <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-white p-8 transition-shadow duration-300 ease-out-soft hover:shadow-lg sm:p-10">
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-0 bg-accent transition-all duration-500 ease-out-soft group-hover:w-1"
+              />
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 Visão
               </span>
@@ -154,7 +195,7 @@ export default function SobrePage() {
       </section>
 
       {/* Values */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <Reveal>
             <SectionHeading eyebrow="Nossos valores" title="O que guia cada atendimento" />
@@ -163,15 +204,13 @@ export default function SobrePage() {
           <div className="mt-14 grid gap-6 sm:grid-cols-3">
             {values.map((value, i) => (
               <Reveal key={value.title} delay={i * 100}>
-                <div className="h-full rounded-xl border border-border bg-background p-7">
-                  <value.icon size={24} className="text-accent" />
-                  <h3 className="mt-5 font-heading text-base font-semibold text-primary">
-                    {value.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {value.description}
-                  </p>
-                </div>
+                <InfoCard
+                  icon={value.icon}
+                  index={String(i + 1).padStart(2, "0")}
+                  title={value.title}
+                  description={value.description}
+                  className="bg-background"
+                />
               </Reveal>
             ))}
           </div>
@@ -179,7 +218,7 @@ export default function SobrePage() {
       </section>
 
       {/* Timeline */}
-      <section className="bg-background py-20 sm:py-28">
+      <section className="bg-background py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <Reveal>
             <SectionHeading eyebrow="Trajetória" title={`${years} anos de evolução constante`} />
@@ -188,9 +227,9 @@ export default function SobrePage() {
           <div className="mx-auto mt-14 max-w-3xl">
             {milestones.map((m, i) => (
               <Reveal key={m.year} delay={i * 100}>
-                <div className="flex gap-6 border-l-2 border-border pb-10 pl-8 last:pb-0">
+                <div className="timeline-item flex gap-6 border-l-2 border-border pb-10 pl-8 last:pb-0">
                   <div className="relative">
-                    <span className="absolute -left-[41px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-accent ring-4 ring-background" />
+                    <span className="timeline-dot absolute -left-[41px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-accent ring-4 ring-background" />
                   </div>
                   <div className="-mt-1">
                     <p className="font-heading text-lg font-bold text-accent">{m.year}</p>
@@ -204,7 +243,7 @@ export default function SobrePage() {
       </section>
 
       {/* Team */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -214,14 +253,31 @@ export default function SobrePage() {
             />
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal delay={50} variant="scale">
+            <div className="group mt-10 overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/images/equipe.jpeg"
+                alt="Equipe da Contabilidade Minotto"
+                width={1536}
+                height={1024}
+                sizes="(min-width: 1024px) 1152px, 100vw"
+                className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+              />
+            </div>
+          </Reveal>
+
+          <div className="snap-rail -mx-6 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:snap-none sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member, i) => (
-              <Reveal key={member.name} delay={(i % 4) * 100}>
-                <div className="rounded-xl border border-border bg-background p-7 text-center">
-                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary font-heading text-lg font-bold text-white">
+              <Reveal
+                key={member.name}
+                delay={(i % 4) * 100}
+                className="w-[60%] shrink-0 snap-center sm:w-auto sm:shrink"
+              >
+                <div className="group h-full rounded-xl border border-border bg-background p-7 text-center transition-colors duration-300 ease-out-soft hover:border-accent/40">
+                  <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary font-heading text-lg font-bold text-white ring-4 ring-transparent transition-all duration-300 ease-out-soft group-hover:scale-105 group-hover:ring-accent-soft">
                     {member.initials}
                   </span>
-                  <h3 className="mt-4 font-heading text-base font-semibold text-primary">
+                  <h3 className="mt-4 font-heading text-base font-semibold text-primary transition-colors duration-300 ease-out-soft group-hover:text-accent">
                     {member.name}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
@@ -234,10 +290,10 @@ export default function SobrePage() {
         </div>
       </section>
 
-      <section className="bg-background py-20 sm:py-24">
+      <section className="bg-background py-14 sm:py-20 lg:py-24">
         <div className="container-page">
           <Reveal>
-            <div className="rounded-2xl bg-primary px-8 py-14 text-center sm:px-16">
+            <div className="rounded-2xl bg-primary px-6 py-10 text-center sm:px-16 sm:py-14">
               <h2 className="font-heading text-2xl font-semibold text-white text-balance sm:text-3xl">
                 Quer fazer parte dessa história?
               </h2>

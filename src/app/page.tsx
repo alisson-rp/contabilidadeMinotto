@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -13,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { CountUp } from "@/components/count-up";
+import { InfoCard } from "@/components/info-card";
 import { services } from "@/lib/services-data";
 import { siteConfig, yearsInBusiness } from "@/lib/site-config";
 
@@ -52,14 +54,14 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-white pb-20 pt-16 sm:pb-28 sm:pt-24">
+      <section className="relative overflow-hidden bg-white pb-14 pt-10 sm:pb-28 sm:pt-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent-soft blur-3xl animate-float-slow"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-primary/5 blur-3xl"
+          className="pointer-events-none absolute -left-40 top-40 hidden h-80 w-80 rounded-full bg-primary/5 blur-3xl sm:block"
         />
 
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
@@ -71,13 +73,13 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={80}>
-              <h1 className="mt-6 font-heading text-4xl font-semibold leading-[1.1] tracking-tight text-primary text-balance sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="mt-6 font-heading text-3xl font-semibold leading-[1.15] tracking-tight text-primary text-balance sm:text-5xl lg:text-[3.25rem]">
                 Dedicação, responsabilidade e competência a serviço da sua empresa
               </h1>
             </Reveal>
 
             <Reveal delay={160}>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
                 Atuamos com qualidade e eficácia, focando na satisfação e nos resultados
                 positivos para sua empresa. Nosso diferencial está no atendimento e nas
                 respostas rápidas.
@@ -108,8 +110,24 @@ export default function HomePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={200} className="relative">
-            <div className="relative mx-auto max-w-md rounded-2xl border border-border bg-white p-8 shadow-xl">
+          <div className="relative">
+            <Reveal delay={200} variant="scale">
+              <div className="group mx-auto max-w-md overflow-hidden rounded-2xl shadow-xl">
+                <Image
+                  src="/images/escritorio-moderno.png"
+                  alt="Escritório moderno da Contabilidade Minotto"
+                  width={1536}
+                  height={1024}
+                  priority
+                  sizes="(min-width: 640px) 448px, 100vw"
+                  className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-72"
+                />
+              </div>
+            </Reveal>
+            <Reveal
+              delay={340}
+              className="relative mx-auto -mt-10 max-w-md rounded-2xl border border-border bg-white p-8 shadow-xl"
+            >
               <p className="font-heading text-sm font-semibold uppercase tracking-wider text-accent">
                 Uma história de família
               </p>
@@ -133,13 +151,14 @@ export default function HomePage() {
                   <p className="text-xs text-muted-foreground">núcleos especializados</p>
                 </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="border-y border-border bg-primary">
+      {/* Stats bar: repeats the numbers already shown in the hero card above,
+          so on mobile it only adds scroll length without new information. */}
+      <section className="hidden border-y border-border bg-primary sm:block">
         <div className="container-page grid grid-cols-2 gap-8 py-12 lg:grid-cols-4">
           {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 80} className="text-center lg:text-left">
@@ -153,7 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="bg-background py-20 sm:py-28">
+      <section className="bg-background py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -163,9 +182,13 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="snap-rail -mx-6 mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:snap-none sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((service, i) => (
-              <Reveal key={service.slug} delay={(i % 4) * 100}>
+              <Reveal
+                key={service.slug}
+                delay={(i % 4) * 100}
+                className="w-[78%] shrink-0 snap-center sm:w-auto sm:shrink"
+              >
                 <Link
                   href={`/servicos#${service.slug}`}
                   className="group flex h-full cursor-pointer flex-col rounded-xl border border-border bg-white p-7 shadow-sm transition-all duration-200 ease-out-soft hover:-translate-y-1 hover:shadow-lg"
@@ -190,8 +213,8 @@ export default function HomePage() {
       </section>
 
       {/* Differentiators */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <SectionHeading
               eyebrow="Por que a Minotto"
@@ -207,18 +230,19 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="snap-rail -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
             {differentiators.map((item, i) => (
-              <Reveal key={item.title} delay={i * 100}>
-                <div className="rounded-xl border border-border p-6">
-                  <item.icon size={22} className="text-accent" />
-                  <h3 className="mt-4 font-heading text-base font-semibold text-primary">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
-                </div>
+              <Reveal
+                key={item.title}
+                delay={i * 100}
+                className="w-[78%] shrink-0 snap-center sm:w-auto sm:shrink"
+              >
+                <InfoCard
+                  icon={item.icon}
+                  index={String(i + 1).padStart(2, "0")}
+                  title={item.title}
+                  description={item.description}
+                />
               </Reveal>
             ))}
           </div>
@@ -226,7 +250,7 @@ export default function HomePage() {
       </section>
 
       {/* Tools teaser */}
-      <section className="bg-primary py-20 sm:py-28">
+      <section className="bg-primary py-14 sm:py-20 lg:py-28">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -283,10 +307,10 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-white py-14 sm:py-20 lg:py-24">
         <div className="container-page">
           <Reveal>
-            <div className="relative overflow-hidden rounded-2xl bg-primary px-8 py-16 text-center sm:px-16">
+            <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-10 text-center sm:px-16 sm:py-16">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl"

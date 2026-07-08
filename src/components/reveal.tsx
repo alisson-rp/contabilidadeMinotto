@@ -8,9 +8,22 @@ interface RevealProps {
   as?: ElementType;
   className?: string;
   delay?: number;
+  /**
+   * "up" (default) is for text/content blocks. "scale" is a soft-focus
+   * settle used for photography, so images don't share the same slide-up
+   * motion as everything else on the page. "fade" is a quiet opacity-only
+   * transition for small labels/eyebrows.
+   */
+  variant?: "up" | "scale" | "fade";
 }
 
-export function Reveal({ children, as: Tag = "div", className, delay = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  as: Tag = "div",
+  className,
+  delay = 0,
+  variant = "up",
+}: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -36,7 +49,7 @@ export function Reveal({ children, as: Tag = "div", className, delay = 0 }: Reve
   return (
     <Tag
       ref={ref}
-      className={cn("reveal", className)}
+      className={cn("reveal", `reveal-${variant}`, className)}
       style={{ transitionDelay: delay ? `${delay}ms` : undefined }}
     >
       {children}

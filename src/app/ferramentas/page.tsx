@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calculator, CalendarClock } from "lucide-react";
 import { Reveal } from "@/components/reveal";
@@ -29,15 +30,32 @@ const tools = [
 
 export default function FerramentasPage() {
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-white py-12 sm:py-24">
       <div className="container-page">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Ferramentas"
-            title="Ferramentas gratuitas para sua empresa"
-            description="Criamos calculadoras e utilitários gratuitos para ajudar você a entender melhor a carga tributária e as obrigações fiscais do seu negócio."
-          />
-        </Reveal>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              align="left"
+              eyebrow="Ferramentas"
+              title="Ferramentas gratuitas para sua empresa"
+              description="Criamos calculadoras e utilitários gratuitos para ajudar você a entender melhor a carga tributária e as obrigações fiscais do seu negócio."
+              className="mx-0"
+            />
+          </Reveal>
+          <Reveal delay={100} variant="scale">
+            <div className="group overflow-hidden rounded-2xl shadow-lg">
+              <Image
+                src="/images/ferramentas.png"
+                alt="Ferramentas de cálculo e organização fiscal"
+                width={1536}
+                height={1024}
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+              />
+            </div>
+          </Reveal>
+        </div>
 
         <div className="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-2">
           {tools.map((tool, i) => (

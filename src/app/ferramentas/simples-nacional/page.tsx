@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function SimplesNacionalPage() {
   return (
-    <section className="bg-white py-16 sm:py-24">
+    <section className="bg-white py-12 sm:py-24">
       <div className="container-page">
         <Reveal>
           <SectionHeading

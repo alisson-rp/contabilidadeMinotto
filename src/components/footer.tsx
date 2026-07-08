@@ -21,7 +21,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border bg-primary text-white">
-      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-page grid gap-8 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo dark />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
