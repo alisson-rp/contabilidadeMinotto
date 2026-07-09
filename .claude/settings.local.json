@@ -10,7 +10,17 @@
       "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"corporate premium finance trustworthy elegant\" --domain style -n 8)",
       "Bash(npm --version)",
       "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
-      "Bash(curl -s -o /tmp/manutencao.html -w \"%{http_code}\\\\n\" http://localhost:3000/manutencao)"
+      "Bash(curl -s -o /tmp/manutencao.html -w \"%{http_code}\\\\n\" http://localhost:3000/manutencao)",
+      "Bash(curl -s --max-time 15 http://localhost:3001/ -o /tmp/home.html)",
+      "Bash(echo \"exit:$?\")",
+      "Read(//tmp/**)",
+      "Bash(netstat -ano)",
+      "Bash(curl -sv --max-time 45 http://localhost:3001/ -o /tmp/home.html)",
+      "Bash(curl -s --max-time 20 http://localhost:3001/)",
+      "Bash(taskkill //PID 64916 //F)",
+      "Bash(taskkill //PID 55656 //F)",
+      "Bash(curl -s --max-time 20 http://localhost:3000/)",
+      "Bash(grep -o 'images/logo.png' /tmp/home3.html | wc -l)"
     ]
   }
 }

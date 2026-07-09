@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
-import { FacebookIcon } from "@/components/brand-icons";
+import { FacebookIcon, InstagramIcon } from "@/components/brand-icons";
 import { Logo } from "@/components/logo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -23,7 +23,9 @@ export function Footer() {
     <footer className="border-t border-border bg-primary text-white">
       <div className="container-page grid gap-8 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
-          <Logo dark />
+          <div className="inline-block rounded-xl bg-white px-4 py-2.5">
+            <Logo />
+          </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
             {siteConfig.description}
           </p>
@@ -36,6 +38,15 @@ export function Footer() {
               className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-white/10 transition-colors duration-200 hover:bg-white/20"
             >
               <FacebookIcon size={18} />
+            </a>
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg bg-white/10 transition-colors duration-200 hover:bg-white/20"
+            >
+              <InstagramIcon size={18} />
             </a>
           </div>
         </div>

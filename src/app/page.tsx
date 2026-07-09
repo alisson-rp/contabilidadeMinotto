@@ -114,8 +114,8 @@ export default function HomePage() {
             <Reveal delay={200} variant="scale">
               <div className="group mx-auto max-w-md overflow-hidden rounded-2xl shadow-xl">
                 <Image
-                  src="/images/escritorio-moderno.png"
-                  alt="Escritório moderno da Contabilidade Minotto"
+                  src="/images/valter.jpeg"
+                  alt="Valter José Minotto, fundador da Contabilidade Minotto"
                   width={1536}
                   height={1024}
                   priority

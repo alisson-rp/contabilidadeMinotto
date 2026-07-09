@@ -97,30 +97,42 @@ export default function SobrePage() {
           </Reveal>
 
           <Reveal delay={150}>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-border bg-background p-6 text-center">
-                <p className="font-heading text-3xl font-bold text-primary">
-                  <CountUp end={years} suffix="+" />
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">anos de tradição</p>
+            <div className="space-y-6">
+              <div className="group overflow-hidden rounded-2xl shadow-lg">
+                <Image
+                  src="/images/familiar.jpeg"
+                  alt="Valter José Minotto e a segunda geração da família Minotto"
+                  width={1536}
+                  height={1024}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+                />
               </div>
-              <div className="rounded-2xl border border-border bg-background p-6 text-center">
-                <p className="font-heading text-3xl font-bold text-primary">
-                  <CountUp end={siteConfig.team.total} />
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">profissionais na equipe</p>
-              </div>
-              <div className="rounded-2xl border border-border bg-background p-6 text-center">
-                <p className="font-heading text-3xl font-bold text-primary">
-                  <CountUp end={4} />
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">núcleos especializados</p>
-              </div>
-              <div className="rounded-2xl border border-border bg-background p-6 text-center">
-                <p className="font-heading text-3xl font-bold text-primary">
-                  <CountUp end={3} />
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">gerações da família</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl border border-border bg-background p-6 text-center">
+                  <p className="font-heading text-3xl font-bold text-primary">
+                    <CountUp end={years} suffix="+" />
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">anos de tradição</p>
+                </div>
+                <div className="rounded-2xl border border-border bg-background p-6 text-center">
+                  <p className="font-heading text-3xl font-bold text-primary">
+                    <CountUp end={siteConfig.team.total} />
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">profissionais na equipe</p>
+                </div>
+                <div className="rounded-2xl border border-border bg-background p-6 text-center">
+                  <p className="font-heading text-3xl font-bold text-primary">
+                    <CountUp end={4} />
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">núcleos especializados</p>
+                </div>
+                <div className="rounded-2xl border border-border bg-background p-6 text-center">
+                  <p className="font-heading text-3xl font-bold text-primary">
+                    <CountUp end={3} />
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">gerações da família</p>
+                </div>
               </div>
             </div>
           </Reveal>

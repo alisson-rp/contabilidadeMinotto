@@ -20,6 +20,7 @@ export const siteConfig = {
   hours: "Segunda a sexta, 8h às 18h",
   social: {
     facebook: "https://www.facebook.com/Contabilidade-Minotto-303876103043320",
+    instagram: "https://www.instagram.com/contabilidademinotto?igsh=YmwzZzY0YXh6aXN6",
   },
   team: {
     total: 14,
