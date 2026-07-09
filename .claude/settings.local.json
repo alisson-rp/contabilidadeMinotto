@@ -9,7 +9,8 @@
       "Bash(python .claude/skills/ui-ux-pro-max/scripts/search.py \"accounting firm corporate premium trustworthy institutional finance\" --design-system -p \"Contabilidade Minotto\" --persist --motion 3 --density 4)",
       "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"corporate premium finance trustworthy elegant\" --domain style -n 8)",
       "Bash(npm --version)",
-      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)"
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
+      "Bash(curl -s -o /tmp/manutencao.html -w \"%{http_code}\\\\n\" http://localhost:3000/manutencao)"
     ]
   }
 }

@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { WhatsappButton } from "@/components/whatsapp-button";
 import { siteConfig } from "@/lib/site-config";
+import { MAINTENANCE_MODE } from "@/lib/maintenance";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -51,18 +52,24 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${lexend.variable} ${sourceSans.variable}`}>
       <body className="flex min-h-dvh flex-col font-body text-primary antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-white"
-        >
-          Pular para o conteúdo
-        </a>
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <WhatsappButton />
+        {MAINTENANCE_MODE ? (
+          children
+        ) : (
+          <>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-3 focus:text-white"
+            >
+              Pular para o conteúdo
+            </a>
+            <Header />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <WhatsappButton />
+          </>
+        )}
       </body>
     </html>
   );
