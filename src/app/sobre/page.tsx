@@ -35,14 +35,18 @@ const values = [
 ];
 
 const team = [
-  { initials: "VM", name: "Valter José Minotto", role: "Fundador e Contador (desde 1980)" },
-  { initials: "LM", name: "Lucas Scaini Minotto", role: "Contador (formado em 2008)" },
-  { initials: "LM", name: "Luine Scaini Minotto", role: "Contadora (formada em 2016)" },
-  { initials: "CR", name: "Cristina Colonetti Rosso", role: "Contadora (formada em 2000)" },
-  { initials: "JC", name: "José Augusto Casagrande", role: "Contador (formado em 2014)" },
-  { initials: "LS", name: "Luana Sartor", role: "Contadora (formada em 2009)" },
-  { initials: "FT", name: "Felipe Matias Teodoro", role: "Contador (formado em 2014)" },
-  { initials: "LC", name: "Luiz Paulo de Costa", role: "Pós-graduado em Gestão de Pessoas" },
+  { initials: "VM", name: "Valter José Minotto", role: "Fundador e Contador" },
+  { initials: "LM", name: "Lucas Scaini Minotto", role: "Contador" },
+  { initials: "LM", name: "Luine Scaini Minotto", role: "Coordenadora Setor Fiscal" },
+  { initials: "LM", name: "Luciana Scaini Minotto", role: "Administrativo" },
+  { initials: "CR", name: "Cristina Colonetti Rosso", role: "Analista Setor Fiscal" },
+  { initials: "LS", name: "Luana Sartor", role: "Coordenadora Setor Contabil" },
+  { initials: "JZ", name: "Julia Zomer", role: "Auxiliar Setor Fiscal" },
+  { initials: "FM", name: "Felipe Matias Teodoro", role: "Coordenador Recursos Humanos" },
+  { initials: "AS", name: "Amabilly da Silva", role: "Auxiliar Recursos Humanos" },
+  { initials: "CS", name: "Carlos Heitor Carvalho da Silva", role: "Auxiliar Setor Contabil" },
+  { initials: "VD", name: "Vitória da Rosa Domingos", role: "Auxiliar Setor Fiscal" },
+  { initials: "YD", name: "Yasmin Darós", role: "Recepção" },
 ];
 
 const milestones = [
@@ -105,7 +109,7 @@ export default function SobrePage() {
                   width={1536}
                   height={1024}
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className="h-64 w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
+                  className="h-64 w-full object-cover object-top transition-transform duration-700 ease-out-soft group-hover:scale-105 sm:h-80"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">

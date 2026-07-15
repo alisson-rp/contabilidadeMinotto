@@ -32,9 +32,8 @@ export const services: Service[] = [
       "Gestão de finanças e investimentos",
     ],
     team: [
-      { name: "Lucas Scaini Minotto", role: "Coordenador do núcleo (formado em 2008)" },
-      { name: "José Augusto Casagrande", role: "Contador (formado em 2014)" },
-      { name: "Luana Sartor", role: "Contadora (formada em 2009)" },
+      { name: "Luana Sartor", role: "Coordenadora do núcleo" },
+      { name: "Carlos Heitor Carvalho da Silva", role: "Auxiliar contábil" },
     ],
     email: "contabil.minotto@gmail.com",
   },
@@ -52,12 +51,10 @@ export const services: Service[] = [
       "Planejamento tributário",
     ],
     team: [
-      { name: "Luine Scaini Minotto", role: "Coordenadora do núcleo (formada em 2016)" },
-      { name: "Cristina Colonetti Rosso", role: "Contadora (formada em 2000)" },
-      { name: "Sarai Santos de Oliveira Alves", role: "Assistente fiscal" },
-      { name: "Adenais Alves Rivaldo", role: "Assistente fiscal" },
+      { name: "Luine Scaini Minotto", role: "Coordenadora do núcleo" },
+      { name: "Cristina Colonetti Rosso", role: "Analista fiscal" },
     ],
-    email: "fiscalminotto@hotmail.com",
+    email: "setorfiscal@contabilidademinotto.com.br",
   },
   {
     slug: "trabalhista",
@@ -73,11 +70,10 @@ export const services: Service[] = [
       "Obrigações previdenciárias",
     ],
     team: [
-      { name: "Lucas Scaini Minotto", role: "Coordenador do núcleo (formado em 2008)" },
-      { name: "Felipe Matias Teodoro", role: "Contador (formado em 2014)" },
-      { name: "Luiz Paulo de Costa", role: "Pós-graduado em Gestão de Pessoas (2006)" },
+      { name: "Felipe Matias Teodoro", role: "Coordenador do núcleo" },
+      { name: "Amabilly da Silva", role: "Auxiliar de RH" },
     ],
-    email: "rhminotto@gmail.com",
+    email: "Rh@contabilidademinotto.com.br",
   },
   {
     slug: "societaria",
@@ -93,10 +89,10 @@ export const services: Service[] = [
       "Melhores práticas de mercado",
     ],
     team: [
-      { name: "Valter José Minotto", role: "Coordenador do núcleo (desde 1980, pós em 1998)" },
-      { name: "Lucas Scaini Minotto", role: "Contador (formado em 2008)" },
+      { name: "Valter José Minotto", role: "Coordenador do núcleo" },
+      { name: "Lucas Scaini Minotto", role: "Contador" },
     ],
-    email: "cont.minotto@terra.com.br",
+    email: "lucas@contabilidademinotto.com.br",
   },
 ];
 

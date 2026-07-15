@@ -7,9 +7,9 @@ export const siteConfig = {
     "Escritório de contabilidade em Criciúma/SC com mais de três décadas de tradição, atendendo pequenas, médias e grandes empresas nas áreas contábil, fiscal, trabalhista e societária.",
   phone: "(48) 3437-2466",
   phoneHref: "tel:+554834372466",
-  whatsapp: "5548996613336",
+  whatsapp: "5548996613335",
   whatsappMessage: "Olá! Gostaria de falar com a Contabilidade Minotto.",
-  email: "lucas_minotto@hotmail.com",
+  email: "lucas@contabilidademinotto.com.br",
   address: {
     street: "Rua João Pessoa, nº 55 — 2º andar",
     district: "Centro",

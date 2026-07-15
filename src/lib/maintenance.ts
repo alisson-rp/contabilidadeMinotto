@@ -7,4 +7,4 @@
  *
  * Após alterar este valor é necessário reimplantar (deploy) o site.
  */
-export const MAINTENANCE_MODE = true;
+export const MAINTENANCE_MODE = false;
